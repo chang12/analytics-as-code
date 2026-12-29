@@ -106,7 +106,7 @@ def test_funnel_page_gives_the_chart_its_funnel(url):
         'name': 'onboarding',
         'human_readable_name': '온보딩',
         'steps': ['first_open', 'sign_up', 'tutorial_completed'],
-    }, 'funnel page 의 chart 가 그릴 funnel 이 다르다'
+    }, 'funnel page 의 chart 가 render 할 funnel 이 다르다'
 
 
 def test_line_chart_page_opens(url):
