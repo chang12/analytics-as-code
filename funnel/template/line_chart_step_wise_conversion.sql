@@ -4,8 +4,6 @@ with
 
 event as (
 
--- 두 event 를 union 하고,
-
 select
   _date,
   user_id,
@@ -28,8 +26,6 @@ from
 
 , event_augmented as (
 
--- 직후 event name 을 달고,
-
 select
   _date,
   user_id,
@@ -41,8 +37,6 @@ from
 )
 
 , aggregated_by_date_and_user as (
-
--- date, user 에 대해 aggregate 하고,
 
 select
   _date,

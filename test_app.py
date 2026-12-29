@@ -26,8 +26,6 @@ def record(*values):
 
 
 class FakeBigQuery:
-    """BigQuery 의 REST api 대신, 어느 request 에나 끝난 job 과 그 결과를 함께 답한다."""
-
     def __init__(self):
         self.sql = None
         self.fields = []

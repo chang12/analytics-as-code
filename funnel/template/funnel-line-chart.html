@@ -8,8 +8,8 @@
         .event {
             margin: 5px 0;
             display: block;
-            font-size: 1.2em; /* increase font size */
-            padding: 10px; /* add padding */
+            font-size: 1.2em;
+            padding: 10px;
         }
 
         .delete-icon {
@@ -47,8 +47,8 @@
         let newEvent = eventInput.value;
         if (newEvent !== '') {
             eventNames.push(newEvent);
-            eventInput.value = ''; // 입력 창 초기화
-            displayEvents(); // 이벤트 목록 업데이트
+            eventInput.value = '';
+            displayEvents();
         } else {
             alert('이벤트 내용을 입력해주세요!');
         }
@@ -60,7 +60,6 @@
     }
 </script>
 <script>
-    // query params 이 있으면, 그걸로 input value 를 채운다.
     const currentUrl = new URL(window.location.href);
     let eventNames = currentUrl.searchParams.getAll('event_name');
     displayEvents();
@@ -101,7 +100,6 @@
 </script>
 <script>
     function draw_line_chart() {
-        // input 값 들을 읽는다.
         const dateS = document.getElementById("date-s").value;
         if (dateS.trim() === '') {
             alert('시작 날짜를 적어 주세요.');
@@ -129,11 +127,9 @@
             .then(data => {
                 console.log(data);
 
-                // column chart update 하고,
                 const series = data.map((series, i) => {
                     const seriesName = `${series.event_name1} -> ${series.event_name2}`
                     const dataWithTimestamps = series.data.map((dateValue) => {
-                        // Convert date from 'yyyy-MM-dd' to a timestamp
                         const timestamp = new Date(dateValue.date).getTime();
                         return [timestamp, dateValue.value];
                     });
@@ -145,7 +141,6 @@
                 // https://api.highcharts.com/class-reference/Highcharts.Chart.html#update
                 chart.update({series: series}, true, true)
 
-                // location 에 query params 추가 한다.
                 const url = new URL(window.location.href);
                 const params = new URLSearchParams(url.search);
                 params.delete('event_name')

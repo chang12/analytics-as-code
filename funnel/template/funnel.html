@@ -26,7 +26,6 @@ session
 <h1>Column Chart</h1>
 <div id="container"></div>
 <script>
-    // query params 이 있으면, 그걸로 input value 를 채운다.
     const currentUrl = new URL(window.location.href);
     const dateS = currentUrl.searchParams.get('date_s');
     if (dateS) {
@@ -99,7 +98,6 @@ session
 </script>
 <script>
     function draw_column_chart() {
-        // input 값 들을 읽는다.
         const dateS = document.getElementById("date-s").value;
         if (dateS.trim() === '') {
             alert('시작 날짜를 적어 주세요.');
@@ -142,7 +140,6 @@ session
             .then(data => {
                 console.log(data);
 
-                // column chart update 하고,
                 chart.series[0].setData(data.map(step => {
                     return {
                         name: step.name,
@@ -150,7 +147,6 @@ session
                     }
                 }));
 
-                // location 에 query params 추가 한다.
                 const url = new URL(window.location.href);
                 const params = new URLSearchParams(url.search);
                 params.set('date_s', dateS);
