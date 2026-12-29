@@ -13,7 +13,7 @@ code 의 동작을 말로 풀어쓴 comment 와 docstring 을 지운다
 - `funnel/model/column_chart_request.py` 의 `use_enum_values` 의 comment: 왜 켰는지를 적었다.
 - `funnel-line-chart.html` 의 Highcharts 문서의 link: 바깥 library 의 문서다.
 - `funnel.html` 의 comment 로 막아 둔 code: 동작을 설명한 글이 아니다.
-- `README.md`: 설치하고 띄우는 법이다.
+- `README.md`: install 하고 띄우는 법이다.
 
 # 확인
 
