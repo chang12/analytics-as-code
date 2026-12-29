@@ -19,9 +19,9 @@ templates.env.auto_reload = True
 @app.get('/')
 async def read_root(request: Request):
     return templates.TemplateResponse(
+        request,
         'index.html',
         {
-            'request': request,
             'funnels': sorted(funnel_dict.values(), key=lambda f: f.name),
         },
     )
@@ -30,9 +30,9 @@ async def read_root(request: Request):
 @app.get('/funnel')
 async def read_funnel(request: Request, name: str = None):
     return templates.TemplateResponse(
+        request,
         name='funnel.html',
         context={
-            'request': request,
             'funnel': funnel_dict[name].dict(),
         },
     )
@@ -47,10 +47,8 @@ async def get_data_for_column_chart(data: ColumnChartRequest):
 @app.get('/funnel-line-chart')
 async def funnel_line_chart(request: Request):
     return templates.TemplateResponse(
+        request,
         name='funnel-line-chart.html',
-        context={
-            'request': request,
-        },
     )
 
 
