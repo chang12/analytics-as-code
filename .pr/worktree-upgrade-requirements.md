@@ -31,6 +31,8 @@ uv run --no-project --python 3.10 --with-requirements requirements.txt --with py
 - `test_requirements.py` (13개): alert 이 있는 library 가 고쳐진 version 이상으로 적혀 있다. 옛 `requirements.txt` 에서는 모두 실패한다.
 - `test_app.py` (7개): app 을 uvicorn 으로 띄워 page 셋과 api 둘의 응답을 본다. 옛 code 와 옛 version 에서는 모두 통과하고, 옛 code 를 올린 version 으로 돌리면 5개가 실패한다.
 
+따로 옛 app 과 올린 app 을 같은 가짜 BigQuery 에 붙여 같은 request 를 보내 보았다. page 셋의 html, api 둘의 값, BigQuery 로 보낸 sql 이 모두 같았다. 잘못된 입력에는 전과 같이 422 로 답하고, 그 안의 error 글만 pydantic 2 의 것으로 바뀌었다. page 는 이 글을 쓰지 않는다.
+
 진짜 BigQuery 에는 credential 이 없어 붙여 보지 못했다. 진짜 `google-cloud-bigquery` client 에 가짜 HTTP 답을 주어, 보내는 sql 과 돌려받은 row 가 응답이 되는 것까지 확인했다.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
