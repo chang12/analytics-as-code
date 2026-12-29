@@ -4,7 +4,7 @@ Dependabot 의 open alert 이 가리키는 library 13개를 고쳐진 version �
 
 ## requirements.txt
 
-app 이 직접 쓰는 library 와 `db-dtypes`, `pandas`, `pyarrow` 를 python 3.10 에서 풀리는 최신 version 으로 고르고 (`uv pip compile`), 거기에 딸린 것까지 `==` 로 적었다.
+app 이 직접 쓰는 library 와 `db-dtypes`, `pandas`, `pyarrow` 를 python 3.10 에서 resolve 되는 최신 version 으로 고르고 (`uv pip compile`), 그 dependency 까지 `==` 로 적었다.
 
 - 새 version 이 더는 필요로 하지 않아 빠진 것: `cachetools`, `rsa`, `sniffio`
 - 새로 필요해 들어간 것: `annotated-doc`, `annotated-types`, `cffi`, `cryptography`, `exceptiongroup`, `opentelemetry-api`, `pycparser`, `pydantic-core`, `typing-inspection`, `tzdata`
